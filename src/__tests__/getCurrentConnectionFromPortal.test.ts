@@ -24,6 +24,7 @@ describe('getCurrentConnectionFromPortal', () => {
       profile: jest.fn(),
       renameDesignerProject: jest.fn(),
       restoreDesignerProject: jest.fn(),
+      settings: jest.fn(),
       trackEvent: jest.fn(),
       updateDesignerProject: jest.fn(),
     });

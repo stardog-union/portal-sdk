@@ -205,6 +205,10 @@ export const getPortalSdk = () => {
       const result = await sdk.profile();
       return result.profile || null;
     },
+    settings: async () => {
+      const result = await sdk.settings();
+      return result.settings;
+    },
     trackEvent: async (input: {
       event: TrackingEventList;
       client_type?: ClientTypeList;

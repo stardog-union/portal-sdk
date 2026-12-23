@@ -69,6 +69,9 @@ const listVoiceboxConversations = jest.fn(async () => ({
   voiceboxConversationCount: null,
 }));
 const profile = jest.fn(async () => ({ profile: null }));
+const settings = jest.fn(async () => ({
+  settings: { voiceboxDisclaimer: 'disclaimer' },
+}));
 const renameDesignerProject = jest.fn(async () => ({
   renameDesignerProject: 'id',
 }));
@@ -102,6 +105,7 @@ describe('getPortalSdk', () => {
       profile,
       renameDesignerProject,
       restoreDesignerProject,
+      settings,
       trackEvent,
       updateDesignerProject,
     });
@@ -208,6 +212,9 @@ describe('getPortalSdk', () => {
     expect(restoreDesignerProject).toHaveBeenCalledWith(
       restoreDesignerProjectInput
     );
+
+    expect(await sdk?.settings()).toEqual({ voiceboxDisclaimer: 'disclaimer' });
+    expect(settings).toHaveBeenCalled();
 
     await sdk?.trackEvent({
       event: TrackingEventList.DESIGNER_CREATE_DATA_SOURCE,
